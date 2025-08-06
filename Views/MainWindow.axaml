@@ -1,0 +1,174 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TemplateAdsAvalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="TemplateAdsAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Template ADS Avalonia - Application de base"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="600" MinHeight="400">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+            <Button Content="Test Connexion ADS"
+                    Command="{Binding TestConnectionCommand}"
+                    IsEnabled="{Binding !IsLoading}"
+                    Padding="15,8"
+                    Background="LightBlue"/>
+            <Button Content="Effacer"
+                    Command="{Binding ClearStatusCommand}"
+                    Padding="15,8"/>
+        </StackPanel>
+
+        <!-- Contenu principal -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Titre -->
+            <TextBlock Grid.Row="0"
+                       Text="🗃️ Test de Connexion à la Base de Données ADS"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Informations de connexion -->
+            <Border Grid.Row="2" 
+                    BorderBrush="Gray" 
+                    BorderThickness="1" 
+                    Padding="20"
+                    Background="#F8F9FA">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- État de connexion -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="État de connexion:"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="0" Grid.Column="2"
+                               VerticalAlignment="Center">
+                        <TextBlock.Text>
+                            <Binding Path="IsDatabaseConnected" />
+                        </TextBlock.Text>
+                    </TextBlock>
+
+                    <!-- Version de la base -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Version de la base:"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2"
+                               Text="{Binding DatabaseVersion}"
+                               VerticalAlignment="Center"
+                               FontFamily="Consolas"/>
+
+                    <!-- Date des dernières routines -->
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="Dernières routines:"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="4" Grid.Column="2"
+                               Text="{Binding LastRoutineDate}"
+                               VerticalAlignment="Center"
+                               FontFamily="Consolas"/>
+                </Grid>
+            </Border>
+
+            <!-- Zone d'affichage des statistiques des tables -->
+            <Border Grid.Row="4" 
+                    BorderBrush="Gray" 
+                    BorderThickness="1" 
+                    Padding="10"
+                    Background="White">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Grid.Row="0"
+                               Text="📊 Statistiques des tables ADT"
+                               FontWeight="Bold"
+                               FontSize="14"/>
+                    
+                    <ScrollViewer Grid.Row="2"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+                        <DataGrid ItemsSource="{Binding TablesStatistics}"
+                                  AutoGenerateColumns="True"
+                                  GridLinesVisibility="All"
+                                  HeadersVisibility="All"
+                                  CanUserResizeColumns="True"
+                                  CanUserSortColumns="True"
+                                  IsReadOnly="True"
+                                  Background="White"
+                                  MinHeight="200">
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Barre de statut -->
+        <Border Grid.Row="2" Background="#E9ECEF" Padding="10,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" 
+                           Text="{Binding StatusText}" 
+                           VerticalAlignment="Center"
+                           FontWeight="Medium"/>
+                
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            Spacing="10" 
+                            VerticalAlignment="Center">
+                    <ProgressBar IsIndeterminate="{Binding IsLoading}"
+                                 IsVisible="{Binding IsLoading}"
+                                 Width="100"
+                                 Height="16"/>
+                    <TextBlock Text="{Binding IsLoading}"
+                               FontSize="12"
+                               Foreground="Gray"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
